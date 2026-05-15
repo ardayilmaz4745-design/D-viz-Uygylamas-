@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Currency Converter</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="app-header">
+            <h2>Döviz Dönüştürücü</h2>
+            <p>Gerçek zamanlı piyasa verileri ile anlık çeviri</p>
+        </div>
+        
+        <div class="app-body">
+            
+            <div class="input-wrapper">
+                <label for="amount">Miktar</label>
+                <div class="input-control">
+                    <input type="number" id="amount" value="1.00" min="0" placeholder="0.00">
+                </div>
+            </div>
+
+            <div class="currency-row">
+                <div class="select-wrapper">
+                    <label>Kaynak</label>
+                    <select id="from-currency">
+                        <option value="USD">USD - Amerikan Doları</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="TRY" selected>TRY - Türk Lirası</option>
+                        <option value="GBP">GBP - İngiliz Sterlini</option>
+                    </select>
+                </div>
+
+           
+                <button id="swap-btn" class="swap-button" title="Para Birimlerini Değiştir">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+                </button>
+
+                <div class="select-wrapper">
+                    <label>Hedef</label>
+                    <select id="to-currency">
+                        <option value="USD" selected>USD - Amerikan Doları</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="TRY">TRY - Türk Lirası</option>
+                        <option value="GBP">GBP - İngiliz Sterlini</option>
+                    </select>
+                </div>
+            </div>
+
+            
+            <div class="result-card">
+                <span class="rate-label" id="rate-details">1 TRY = 0.0000 USD</span>
+                <h1 class="converted-amount" id="result-amount">0.00 USD</h1>
+            </div>
+
+          
+            <button id="convert-btn" class="main-button">
+                <span>Hesapla</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
