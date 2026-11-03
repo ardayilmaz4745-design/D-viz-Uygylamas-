@@ -1,5 +1,3 @@
-// İsteğe bağlı: Kendi API anahtarınız varsa buraya yazabilirsiniz.
-// "YOUR_API_KEY" olarak kaldığında API anahtarı gerektirmeyen ücretsiz açık servis kullanılır.
 const apiKey = "YOUR_API_KEY"; 
 
 const amountInput = document.getElementById("amount");
@@ -14,7 +12,6 @@ function getApiUrl(baseCurrency) {
     if (apiKey && apiKey !== "YOUR_API_KEY") {
         return `https://v6.exchangerate-api.com/v6/${apiKey}/latest/${baseCurrency}`;
     }
-    // API anahtarı gerektirmeyen tamamen ücretsiz ExchangeRate-API açık servisi
     return `https://open.er-api.com/v6/latest/${baseCurrency}`;
 }
 
