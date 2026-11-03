@@ -1,5 +1,6 @@
+// İsteğe bağlı: Kendi API anahtarınız varsa buraya yazabilirsiniz.
+// "YOUR_API_KEY" olarak kaldığında API anahtarı gerektirmeyen ücretsiz açık servis kullanılır.
 const apiKey = "YOUR_API_KEY"; 
-const apiURL = `https://v6.exchangerate-api.com/v6/${apiKey}/latest/`;
 
 const amountInput = document.getElementById("amount");
 const fromCurrency = document.getElementById("from-currency");
@@ -9,6 +10,13 @@ const swapBtn = document.getElementById("swap-btn");
 const resultAmount = document.getElementById("result-amount");
 const rateDetails = document.getElementById("rate-details");
 
+function getApiUrl(baseCurrency) {
+    if (apiKey && apiKey !== "YOUR_API_KEY") {
+        return `https://v6.exchangerate-api.com/v6/${apiKey}/latest/${baseCurrency}`;
+    }
+    // API anahtarı gerektirmeyen tamamen ücretsiz ExchangeRate-API açık servisi
+    return `https://open.er-api.com/v6/latest/${baseCurrency}`;
+}
 
 swapBtn.addEventListener("click", () => {
     const temp = fromCurrency.value;
@@ -16,7 +24,6 @@ swapBtn.addEventListener("click", () => {
     toCurrency.value = temp;
     convertCurrency(); 
 });
-
 
 async function convertCurrency() {
     const amount = amountInput.value;
@@ -32,30 +39,33 @@ async function convertCurrency() {
     resultAmount.innerText = "Hesaplanıyor...";
 
     try {
-        const response = await fetch(`${apiURL}${from}`);
+        const response = await fetch(getApiUrl(from));
         const data = await response.json();
 
-        if (data.result === "success") {
-            const exchangeRate = data.conversion_rates[to];
+        const rates = data.conversion_rates || data.rates;
+
+        if (data.result === "success" && rates && rates[to] !== undefined) {
+            const exchangeRate = rates[to];
             const total = (amount * exchangeRate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             
-           
             rateDetails.innerText = `1 ${from} = ${exchangeRate.toFixed(4)} ${to}`;
             resultAmount.innerText = `${total} ${to}`;
         } else {
             resultAmount.innerText = "Hata";
-            rateDetails.innerText = "Kur verileri güncellenemedi.";
+            rateDetails.innerText = data["error-type"] 
+                ? `Hata: ${data["error-type"]}` 
+                : "Kur verileri güncellenemedi.";
         }
     } catch (error) {
         resultAmount.innerText = "Hata";
         rateDetails.innerText = "Sunucuya bağlanılamadı.";
-        console.error(error);
+        console.error("Döviz kuru alınırken hata oluştu:", error);
     }
 }
 
 convertBtn.addEventListener("click", convertCurrency);
 window.addEventListener("load", convertCurrency);
 
-
 fromCurrency.addEventListener("change", convertCurrency);
 toCurrency.addEventListener("change", convertCurrency);
+amountInput.addEventListener("input", convertCurrency);
